@@ -1,16 +1,21 @@
 :root {
-  --primary: #2563eb;
-  --primary-gradient: linear-gradient(135deg, #2563eb 0%, #0ea5e9 100%);
-  --primary-dark: #1e40af;
-  --secondary: #64748b;
-  --bg-color: #ffffff;
-  --bg-alt: #f8fafc;
-  --text-main: #0f172a;
-  --text-muted: #64748b;
-  --accent: #0ea5e9;
-  --border: rgba(226, 232, 240, 0.8);
-  --glass: rgba(255, 255, 255, 0.7);
-  --radius: 16px;
+  --primary: #005a51;
+  --primary-dark: #00463f;
+  --bg-color: #f5f8f3;
+  --bg-alt: #e3eee6;
+  --surface: #fff;
+  --text-main: #132b33;
+  --text-muted: #38525a;
+  --border: #b9d1c9;
+  --glass: rgb(245 248 243 / 94%);
+  --dark-surface: #143b36;
+  --on-dark: #f5f8f3;
+  --on-dark-muted: #c6ddd1;
+  --dark-border: #64877d;
+  --focus-ring: rgb(0 90 81 / 18%);
+  --font-display: Georgia, 'Times New Roman', serif;
+  --portfolio-nav-height: calc(67px + 1.5rem);
+  --radius: 0.5rem;
   --shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.02);
   --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
 }
@@ -105,6 +110,9 @@ h5 {
 }
 
 .section-title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: -0.035em;
   font-size: 2.5rem;
   margin-bottom: 1rem;
   text-align: center;
@@ -118,7 +126,7 @@ h5 {
 }
 
 .card {
-  background: white;
+  background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: 2rem;

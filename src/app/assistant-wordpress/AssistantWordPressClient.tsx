@@ -16,7 +16,7 @@ import {
   ShieldCheck,
   Sparkles,
 } from 'lucide-react'
-import styles from './assistant.module.css'
+import styles from '../assistant.module.css'
 
 type Role = 'user' | 'assistant'
 

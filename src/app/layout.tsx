@@ -2,21 +2,21 @@ import type { Metadata, Viewport } from 'next'
 import { Inter } from 'next/font/google'
 import Script from 'next/script'
 import './globals.css'
+import { buildJsonLd } from './jsonld'
 
 const inter = Inter({ subsets: ['latin'] })
 
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  maximumScale: 1,
 }
 
 export const metadata: Metadata = {
   title: {
-    default: 'Jacques Giraudeau | Formateur Expert Numérique & IA - Marseille / Cassis',
+    default: 'Jacques Giraudeau | Formateur IA & Numérique - Marseille / Cassis',
     template: '%s | Jacques Giraudeau'
   },
-  description: 'Expert en Ingénierie de Formation, Professeur Agrégé spécialisé en IA Générative, LMS (Moodle, Chamilo) et outils numériques pour le BTS NDRC. Basé à Marseille et Cassis.',
+  description: 'Formateur IA & Numérique à Marseille et Cassis : formation à l\'IA générative, déploiement de LMS (Moodle, Chamilo) et applications pédagogiques pour les organismes de formation et le BTS NDRC.',
   keywords: ['Formateur IA', 'BTS NDRC', 'Ingénierie de formation', 'Moodle', 'Chamilo', 'LMS', 'Google Workspace Education', 'Marseille', 'Cassis', 'Pédagogie numérique'],
   authors: [{ name: 'Jacques Giraudeau' }],
   creator: 'Jacques Giraudeau',
@@ -31,17 +31,17 @@ export const metadata: Metadata = {
     canonical: '/',
   },
   openGraph: {
-    title: 'Jacques Giraudeau | Expert Pédagogie Numérique & IA',
-    description: 'Accompagnement à la digitalisation des formations et adoption de l\'IA générative.',
+    title: 'Jacques Giraudeau | Formateur IA & Numérique - Marseille',
+    description: 'Formation à l\'IA générative, déploiement de LMS et applications pédagogiques pour les organismes de formation.',
     url: 'https://www.jacquesgiraudeau.com',
-    siteName: 'Jacques Giraudeau Portfolio',
+    siteName: 'Jacques Giraudeau',
     locale: 'fr_FR',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Jacques Giraudeau | Formateur Expert IA',
-    description: 'Expertise en Ingénierie de Formation et IA Pédagogique à Marseille.',
+    title: 'Jacques Giraudeau | Formateur IA & Numérique - Marseille',
+    description: 'Formation à l\'IA générative, déploiement de LMS et applications pédagogiques pour les organismes de formation.',
   },
   robots: {
     index: true,
@@ -67,58 +67,7 @@ export default function RootLayout({
 }: {
   children: React.ReactNode
 }) {
-  const jsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'Person',
-    name: 'Jacques Giraudeau',
-    url: 'https://www.jacquesgiraudeau.com',
-    jobTitle: 'Formateur Expert Numérique & IA',
-    description: 'Expert en Ingénierie de Formation, Professeur Agrégé spécialisé en IA Générative et LMS.',
-    address: {
-      '@type': 'PostalAddress',
-      addressLocality: 'Marseille',
-      addressRegion: 'Provence-Alpes-Côte d\'Azur',
-      addressCountry: 'FR'
-    },
-    sameAs: [
-      'https://www.linkedin.com/in/jacques-giraudeau-71539020',
-      'https://blog.jacquesgiraudeau.com'
-    ],
-    knowsAbout: [
-      'Intelligence Artificielle', 
-      'IA Générative', 
-      'LMS', 
-      'Moodle', 
-      'Chamilo', 
-      'BTS NDRC', 
-      'Ingénierie Pédagogique',
-      'Digital Learning'
-    ],
-    hasCredential: [
-      {
-        '@type': 'EducationalOccupationalCredential',
-        'name': 'Agrégation Économie Gestion Marketing'
-      },
-      {
-        '@type': 'EducationalOccupationalCredential',
-        'name': 'Master 2 Ingénierie de la Formation à Distance'
-      }
-    ],
-    alumniOf: [
-      {
-        '@type': 'CollegeOrUniversity',
-        'name': 'Université Rennes 1'
-      },
-      {
-        '@type': 'CollegeOrUniversity',
-        'name': 'KEDGE Business School'
-      }
-    ],
-    worksFor: {
-      '@type': 'Organization',
-      'name': 'Indépendant / Freelance'
-    }
-  }
+  const jsonLd = buildJsonLd()
 
   return (
     <html lang="fr" className={inter.className}>

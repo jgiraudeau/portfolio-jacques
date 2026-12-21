@@ -1,28 +1,48 @@
-# Jacques Giraudeau - Expert Numérique & IA
+# Jacques Giraudeau – Formateur IA & Numérique (Marseille / Cassis)
 
-Jacques Giraudeau est un Professeur Agrégé et expert en Ingénierie de Formation spécialisé dans l'Intelligence Artificielle générative et les technologies du numérique pour l'éducation (EdTech).
+> Jacques Giraudeau est un formateur indépendant basé à Marseille et Cassis (Bouches-du-Rhône, France). Il accompagne les organismes de formation, centres de formation et établissements d'enseignement dans l'adoption de l'IA générative et des outils numériques (LMS Moodle, Chamilo, Google Workspace for Education). Professeur Agrégé d'Économie-Gestion, titulaire d'un Master 2 en Ingénierie de la Formation à Distance, il conçoit aussi des applications pédagogiques sur mesure, notamment pour le BTS NDRC.
 
-## Profil
-- **Nom:** Jacques Giraudeau
-- **Localisation:** Marseille / Cassis, France
-- **Expertises:** Ingénierie Pédagogique, IA Générative (Gemini, Claude, GPT), LMS (Moodle, Chamilo), Google Workspace for Education, BTS NDRC.
-- **Formation:** Agrégé Économie Gestion, Master 2 Ingénierie de la Formation à Distance (Rennes 1), KEDGE Business School.
+## Services
+- **Formation à l'IA générative** : former les équipes pédagogiques à ChatGPT, Claude et Gemini pour créer des contenus et accompagner les apprenants.
+- **Déploiement et administration de LMS** : Moodle, Chamilo, Theia, Google Workspace for Education.
+- **Formation de formateurs** : accompagnement au changement et adoption réelle des outils par les équipes.
+- **Applications pédagogiques sur mesure** : applications web et assistants IA pour centres de formation.
+- **Zone d'intervention** : présentiel à Marseille, Cassis et en région PACA ; distanciel dans toute la France.
 
-## Projets Phares (EdTech & IA)
-- **Full NDRC:** Plateforme complète pour le BTS NDRC (WordPress/PrestaShop).
-- **NDRC Atelier:** Solution SaaS fusionnant infrastructure WHM et suivi pédagogique.
-- **WHM Manager:** Automatisation de serveurs cPanel/WHM pour l'éducation.
-- **ProfVirtuel:** Assistant pédagogique intelligent utilisant l'IA Gemini.
-- **PostInsta:** Générateur de contenu Instagram assisté par IA.
-- **Regata:** Aide tactique à la navigation utilisant l'IA et les données météo.
+## Applications et projets
+- [Cap Négo](https://cap-nego.vercel.app/) : serious game de négociation-vente pour l’épreuve E4 du BTS NDRC, avec un client joué par l’IA et un bilan fondé sur la grille E4.
+- [EduVideo Generator](https://eduvideo-production-3166.up.railway.app/) : création de tutoriels WordPress et PrestaShop à partir de captures d’écran, avec voix off modifiable et montage MP4.
+- [Vidéo Factory](https://video-factory-console-production.up.railway.app/) : production de vidéos pédagogiques à partir de scripts structurés en scènes, aux formats 16:9, 9:16, 4:5 et 1:1.
+- [Full NDRC](https://fullndrc.jacquesgiraudeau.com/) : plateforme complète BTS NDRC couvrant les CCF E4, E6 et l'épreuve E5B sur WordPress ou PrestaShop.
+- [NDRC Atelier](https://ndrc-atelier.vercel.app/) : création automatique des sites élèves (WHM) et suivi des compétences WordPress/PrestaShop.
+- [WHM Manager](https://whm-manager-production.up.railway.app/) : automatisation de comptes d'hébergement cPanel/WHM pour les apprenants.
+- [Évaluation CEJM](https://eval-cejm-app.vercel.app/) : suivi des compétences, auto-évaluation de l'étudiant face à la notation du formateur.
+- [ProfVirtuel (AppliComp NDRC)](https://applicompndrc.vercel.app/) : assistant pédagogique IA (Gemini) pour étudiants et professeurs de BTS NDRC.
+- [AppliProf NDRC](https://appliprofndrc.onrender.com/) : outil d'aide à l'évaluation et au pilotage pour enseignants.
+- [Suivi CCF NDRC](https://ccfbts.vercel.app/) : digitalisation des fiches CCF E4 et E6, dépôt de documents et évaluation.
+- Assistants RAG WordPress et PrestaShop : assistants documentaires sourcés pour étudiants BTS NDRC (accès réservé).
+- [Échecs Calanques](https://echecs-calanques.fr/) : site du club d'échecs de Cassis.
+- [PostInsta](https://postinsta-one.vercel.app/) : génération de contenus Instagram par IA (Claude, Gemini).
+- [Regata](https://regata-two.vercel.app/) : briefing tactique pour régates (météo, marées, IA Claude).
+- [ParcoursForm](https://www.jacquesgiraudeau.com/#projects) : SaaS de génération de parcours pédagogiques par compétences (RNCP/CQP) avec l'IA Claude, export HTML ou SCORM pour LMS.
+- [Standard Téléphonique IA](https://www.jacquesgiraudeau.com/#projects) : assistant vocal (Vapi.ai + Twilio) qui qualifie les appels, rapports automatisés via n8n.
 
-## Expérience
-- **2025-Présent:** Formateur Indépendant (Freelance) - Accompagnement IA & Numérique.
-- **1990-2025:** Professeur Agrégé Économie Gestion (Lycée Sully, Marseille).
-- **2013-2025:** Formateur d'Enseignants (ISFEC Institut Saint Cassien).
+## Parcours
+- **Depuis octobre 2025** : Formateur indépendant – IA & numérique pour organismes de formation.
+- **1990–2025** : Professeur Agrégé d'Économie-Gestion au Lycée Sully (Marseille), référent BTS NDRC et Bachelor Marketing.
+- **2008–2025** : Gestionnaire des plateformes de formation (Claroline, Chamilo, Moodle, Google Workspace) au LTP Sully.
+- **2016–2025** : Responsable de projet numérique au Lycée Sully (plateforme Theia, classe numérique).
+- **2013–2025** : Formateur d'enseignants (Master MEEF) à l'ISFEC Institut Saint Cassien.
+
+## Formation
+- Agrégation Économie-Gestion option Marketing
+- Master 2 Ingénierie de la Formation à Distance – Université Rennes 1
+- DESCAF Marketing Gestion – KEDGE Business School (ESC Marseille)
+- Certificat Gestion de Projet – École Centrale de Lille
 
 ## Contact
-- **Site:** https://www.jacquesgiraudeau.com
-- **Blog:** https://blog.jacquesgiraudeau.com
-- **LinkedIn:** https://www.linkedin.com/in/jacques-giraudeau-71539020
-- **Email:** jacques.giraudeau@gmail.com
+- Site : https://www.jacquesgiraudeau.com
+- Blog : https://blog.jacquesgiraudeau.com
+- LinkedIn : https://www.linkedin.com/in/jacques-giraudeau-71539020
+- Email : jacques.giraudeau@gmail.com
+- Téléphone : 06 14 02 83 68

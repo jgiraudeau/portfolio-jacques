@@ -1,0 +1,178 @@
+.shell {
+  min-height: 100vh;
+  padding-top: var(--portfolio-nav-height);
+  background: var(--bg-color);
+  color: var(--text-main);
+}
+
+.wrap {
+  width: min(100% - 3rem, 68rem);
+  margin-inline: auto;
+}
+
+.hero {
+  padding-block: clamp(0.9rem, 3.5vh, 2rem) 0.9rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.eyebrow {
+  color: var(--primary);
+  font-size: 0.83rem;
+  font-weight: 700;
+  letter-spacing: 0.035em;
+}
+
+.hero h1 {
+  margin-block: 0.25rem 0.5rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 3.6vw, 3.2rem);
+  font-weight: 400;
+  letter-spacing: -0.045em;
+  line-height: 1.06;
+}
+
+.intro {
+  max-width: 62ch;
+  margin-bottom: 0.65rem;
+  color: var(--text-muted);
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+.button {
+  display: inline-block;
+  padding: 0.6rem 1.1rem;
+  border-radius: 0.45rem;
+  background: var(--primary);
+  color: white;
+  font-weight: 700;
+}
+
+.button:hover {
+  background: var(--primary-dark);
+}
+
+.email {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  overflow-wrap: anywhere;
+}
+
+.compact {
+  padding-bottom: 1rem;
+}
+
+.contact {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.75rem;
+}
+
+.diagnosticSteps {
+  margin-block: 0.9rem 0.75rem;
+}
+
+.diagnosticSteps h2 {
+  font-size: 1.15rem;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem 1rem;
+  margin-top: 0.4rem;
+}
+
+.steps li {
+  margin-left: 1.5rem;
+  font-size: 0.9rem;
+  line-height: 1.3;
+}
+
+.steps li::marker {
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.steps h3 {
+  margin-bottom: 0.15rem;
+  font-size: 1rem;
+}
+
+.steps p,
+.application p,
+.accessNote {
+  color: var(--text-muted);
+}
+
+.applications {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin-block: 0.7rem 0.4rem;
+  list-style: none;
+}
+
+.application {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.applicationLink {
+  display: block;
+  flex: 1;
+  width: 100%;
+  padding: 0.5rem clamp(0.45rem, 1.6vw, 1rem);
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  background: var(--surface);
+}
+
+.applicationLink:hover {
+  border-color: var(--primary);
+}
+
+.application h2 {
+  margin-bottom: 0.25rem;
+  color: var(--primary);
+  font-size: 1rem;
+  overflow-wrap: anywhere;
+}
+
+.application p,
+.accessNote {
+  font-size: 0.875rem;
+  line-height: 1.3;
+}
+
+.accessNote {
+  margin-bottom: 0.35rem;
+}
+
+.compactLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.12rem 1rem;
+}
+
+.textLink {
+  color: var(--primary);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+}
+
+.shell a:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 4px;
+}
+
+@media (max-width: 42rem) {
+  .wrap { width: calc(100% - 2rem); }
+  .steps { grid-template-columns: 1fr; }
+  .compact { padding-bottom: 0.5rem; }
+  .hero { padding-block: 0.7rem; }
+  .diagnosticSteps { margin-top: 0.7rem; }
+}
