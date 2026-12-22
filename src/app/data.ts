@@ -1,4 +1,8 @@
 export const ndrcApplicationLinks = {
+    capNego: "https://cap-nego.vercel.app/",
+    eduVideo: "https://eduvideo-production-3166.up.railway.app/",
+    videoFactory: "https://video-factory-console-production.up.railway.app/",
+    profVirtuel: "https://applicompndrc.vercel.app/",
     fullNdrc: "https://fullndrc.jacquesgiraudeau.com/",
     ndrcAtelier: "https://ndrc-atelier.vercel.app/",
     assistantWordPress: "/assistant-wordpress",
@@ -98,7 +102,7 @@ export const portfolioData = {
                 benefit: "L’étudiant peut répéter un entretien et repérer le geste de négociation à retravailler avant un oral.",
                 example: "Rejouer le même rendez-vous en modifiant les questions de découverte, puis comparer les deux bilans avec la grille E4.",
             },
-            link: "https://cap-nego.vercel.app/",
+            link: ndrcApplicationLinks.capNego,
             tags: ["BTS NDRC", "Épreuve E4", "Négociation-vente", "IA pédagogique"]
         },
         {
@@ -109,7 +113,7 @@ export const portfolioData = {
                 benefit: "La démonstration montre les écrans que l’apprenant retrouvera en TP. La narration peut être ajustée à son niveau et aux points de vigilance de la manipulation.",
                 example: "Montrer comment créer des variantes d’un produit PrestaShop, puis demander de reproduire la procédure avec un autre article.",
             },
-            link: "https://eduvideo-production-3166.up.railway.app/",
+            link: ndrcApplicationLinks.eduVideo,
             tags: ["WordPress", "PrestaShop", "Tutoriels vidéo", "Capture d’écran"]
         },
         {
@@ -120,7 +124,7 @@ export const portfolioData = {
                 benefit: "Le formateur peut adapter le cadrage et la quantité d’information au contexte de consultation, en classe ou sur mobile.",
                 example: "Préparer une vidéo 16:9 pour présenter la découverte du besoin et une capsule verticale centrée sur la reformulation.",
             },
-            link: "https://video-factory-console-production.up.railway.app/",
+            link: ndrcApplicationLinks.videoFactory,
             tags: ["Vidéo pédagogique", "HyperFrames", "Multiformat"]
         },
         {
@@ -197,7 +201,7 @@ export const portfolioData = {
                 benefit: "L’apprenant peut formuler ses difficultés et obtenir une première explication à confronter à son cours ou à la consigne du formateur.",
                 example: "Faire reformuler la différence entre une caractéristique et un avantage commercial, puis appliquer cette distinction à un produit étudié en classe.",
             },
-            link: "https://applicompndrc.vercel.app/",
+            link: ndrcApplicationLinks.profVirtuel,
             tags: ["Next.js", "IA Gemini", "SaaS"]
         },
         {
