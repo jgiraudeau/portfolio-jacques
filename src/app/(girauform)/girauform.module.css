@@ -40,33 +40,27 @@
 }
 
 .button {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
   padding: 0.6rem 1.1rem;
+  border: 0;
   border-radius: 0.45rem;
   background: var(--primary);
   color: white;
+  font: inherit;
   font-weight: 700;
+  cursor: pointer;
 }
 
 .button:hover {
   background: var(--primary-dark);
 }
 
-.email {
-  color: var(--text-muted);
-  font-size: 0.9rem;
-  overflow-wrap: anywhere;
-}
-
-.compact {
-  padding-bottom: 1rem;
-}
-
-.contact {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.25rem 0.75rem;
+.button:disabled {
+  cursor: wait;
+  opacity: 0.7;
 }
 
 .diagnosticSteps {
@@ -169,10 +163,85 @@
   outline-offset: 4px;
 }
 
+.requestLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr);
+  grid-template-areas: "intro form" "details form";
+  grid-template-rows: auto 1fr;
+  align-items: start;
+  column-gap: clamp(1.3rem, 3.6vw, 3rem);
+  padding-block: clamp(1rem, 3vh, 1.9rem);
+}
+
+.requestLayout .hero { grid-area: intro; padding-block: 0 0.8rem; }
+.requestDetails { grid-area: details; }
+
+.requestPanel {
+  grid-area: form;
+  min-width: 0;
+  padding: clamp(1rem, 2.7vw, 1.65rem);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--primary);
+  border-radius: 0.65rem;
+  background: var(--surface);
+}
+
+.requestPanel h2 {
+  margin-bottom: 0.85rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.3vw, 1.9rem);
+  line-height: 1.1;
+  font-weight: 400;
+}
+
+.requestForm, .requestFields {
+  display: grid;
+  gap: 0.7rem;
+}
+
+.requestFields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.requestFields > label:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.requestField { display: grid; gap: 0.25rem; }
+.requestForm label { display: grid; gap: 0.25rem; font-size: 0.875rem; font-weight: 650; }
+.requestForm :is(input, select, textarea) {
+  width: 100%;
+  min-width: 0;
+  color: var(--text-main);
+  background: var(--bg-color);
+  border: 1px solid var(--border);
+  border-radius: 0.35rem;
+  padding: 0.5rem 0.65rem;
+  font: inherit;
+  font-weight: 400;
+  font-size: 1rem;
+}
+
+.requestForm textarea { resize: vertical; }
+.requestForm :is(input, select, textarea, button):focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.requestActions { display: flex; align-items: center; flex-wrap: wrap; gap: 0.5rem 0.75rem; }
+.requestActions small { color: var(--text-muted); font-size: 0.75rem; }
+.requestError { color: #842d2a; font-size: 0.88rem; overflow-wrap: anywhere; }
+.requestError a { text-decoration: underline; }
+.requestSuccess { display: flex; align-items: start; gap: 0.7rem; color: var(--primary-dark); }
+.requestSuccess svg { flex: none; }
+.requestSuccess p { color: var(--text-muted); }
+
+@media (max-width: 49rem) {
+  .requestLayout { grid-template-columns: minmax(0, 1fr); grid-template-areas: "intro" "form" "details"; gap: 0.75rem; }
+  .requestLayout .hero { border-bottom: 0; padding-bottom: 0; }
+}
+
 @media (max-width: 42rem) {
   .wrap { width: calc(100% - 2rem); }
   .steps { grid-template-columns: 1fr; }
-  .compact { padding-bottom: 0.5rem; }
   .hero { padding-block: 0.7rem; }
   .diagnosticSteps { margin-top: 0.7rem; }
+}
+
+@media (max-width: 30rem) {
+  .requestFields { grid-template-columns: minmax(0, 1fr); }
 }
