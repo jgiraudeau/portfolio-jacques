@@ -352,6 +352,191 @@
   margin-bottom: 0;
 }
 
+.checkboxField {
+  display: flex !important;
+  align-items: flex-start;
+  gap: 0.55rem;
+  font-size: 0.84rem !important;
+  font-weight: 500 !important;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.checkboxField input[type="checkbox"] {
+  width: auto !important;
+  margin-top: 0.2rem;
+  accent-color: var(--primary);
+}
+
+.alreadyAccessNote {
+  margin-top: 0.15rem;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  line-height: 1.4;
+}
+
+.sessionAlert {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-top: 1rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid #d7a6a3;
+  border-left: 4px solid #842d2a;
+  border-radius: 0.5rem;
+  background: #fdf4f3;
+  color: #842d2a;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.formateurBanner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem 1.5rem;
+  margin-top: clamp(1rem, 3vh, 1.8rem);
+  padding: clamp(1.2rem, 2.6vw, 1.8rem);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--primary);
+  border-radius: 0.65rem;
+  background: var(--surface);
+}
+
+.formateurBanner .eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.formateurBanner h1 {
+  margin-block: 0.3rem 0.45rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.65rem, 3vw, 2.45rem);
+  font-weight: 400;
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+}
+
+.outlineButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.5rem 0.9rem;
+  border: 1px solid var(--border);
+  border-radius: 0.45rem;
+  background: var(--bg-color);
+  color: var(--text-main);
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.outlineButton:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.yearSection {
+  margin-top: clamp(1.5rem, 3.5vh, 2.3rem);
+}
+
+.yearHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.4rem 1rem;
+  margin-bottom: 0.95rem;
+  padding-bottom: 0.55rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.yearHeader h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.3rem, 2.2vw, 1.7rem);
+  font-weight: 400;
+  letter-spacing: -0.025em;
+  color: var(--text-main);
+}
+
+.yearHeader span {
+  color: var(--text-muted);
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.livretsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.livretCard {
+  display: flex;
+  flex-direction: column;
+  padding: 1.15rem 1.25rem;
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--primary);
+  border-radius: 0.65rem;
+  background: var(--surface);
+}
+
+.livretChapters {
+  margin: 0 0 1.1rem;
+  padding-left: 1.1rem;
+  color: var(--text-main);
+  font-size: 0.85rem;
+  line-height: 1.45;
+}
+
+.livretChapters li {
+  margin-bottom: 0.3rem;
+}
+
+.proCallout {
+  margin-top: clamp(1.75rem, 4vh, 2.6rem);
+  padding: clamp(1.2rem, 2.6vw, 1.75rem);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--primary);
+  border-radius: 0.65rem;
+  background: var(--surface);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+}
+
+.proCallout h2 {
+  margin-block: 0.25rem 0.45rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 2.1vw, 1.6rem);
+  font-weight: 400;
+}
+
+.proCallout .appDescription {
+  margin-bottom: 0;
+  max-width: 58ch;
+}
+
+.proCalloutActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+}
+
+@media (max-width: 60rem) {
+  .livretsGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 40rem) {
+  .livretsGrid { grid-template-columns: minmax(0, 1fr); }
+}
+
 .shell a:focus-visible {
   outline: 2px solid var(--primary);
   outline-offset: 4px;

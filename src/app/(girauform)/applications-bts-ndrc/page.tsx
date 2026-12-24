@@ -249,6 +249,30 @@ export default function ApplicationsPage() {
           })}
         </div>
 
+        <aside className={styles.proCallout} aria-labelledby="livrets-ressources">
+          <div>
+            <p className={styles.eyebrow}>Ressources libres · Bloc 1 &amp; Épreuve E4</p>
+            <h2 id="livrets-ressources">Livrets interactifs BTS NDRC (1re et 2e année)</h2>
+            <p className={styles.appDescription}>
+              6 livrets complets, 18 chapitres et 247 exercices actualisés 2026 en accès libre pour vos étudiants,
+              avec un <strong>Espace Formateur dédié</strong> réunissant les versions corrigées pour la vidéoprojection.
+            </p>
+          </div>
+          <div className={styles.proCalloutActions}>
+            <Link className={styles.appCta} href="/espace-formateur-ndrc">
+              Accéder à l’Espace Formateur <ArrowRight size={15} aria-hidden="true" />
+            </Link>
+            <a
+              className={styles.textLink}
+              href="https://www.blog.jacquesgiraudeau.com/livrets-ndrc/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Livrets élèves en accès libre <ExternalLink size={14} aria-hidden="true" />
+            </a>
+          </div>
+        </aside>
+
         <footer className={styles.catalogFooter}>
           <p className={styles.accessNote}>
             Les assistants WordPress et PrestaShop nécessitent des identifiants d’accès (fournis lors d’une démonstration ou d’un déploiement établissement).
