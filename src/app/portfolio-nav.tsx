@@ -10,6 +10,7 @@ import styles from './page.module.css'
 const links = [
   { href: '/diagnostic-ia', label: 'Diagnostic IA' },
   { href: '/applications-bts-ndrc', label: 'Applications BTS NDRC' },
+  { href: '/espace-formateur-ndrc', label: 'Espace Formateur' },
   { href: '/#about', label: 'À propos' },
   { href: '/#projects', label: 'Projets' },
   { href: 'https://blog.jacquesgiraudeau.com', label: 'Blog', external: true },
