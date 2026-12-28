@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { ArrowRight, BookOpen, Check, ExternalLink, Lock, LogOut, ShieldCheck } from 'lucide-react'
 import styles from '../girauform.module.css'
 import { getFormateurSession } from './auth'
+import { getFormateurByEmail } from './db'
 import { LIVRETS_NDRC, LIVRETS_PUBLIC_URL } from './livrets'
 import RequestAccessForm from './request-access-form'
 
@@ -20,7 +21,16 @@ export default async function EspaceFormateurNdrcPage({
 }: {
   searchParams: Promise<{ erreur?: string }>
 }) {
-  const [session, params] = await Promise.all([getFormateurSession(), searchParams])
+  const [rawSession, params] = await Promise.all([getFormateurSession(), searchParams])
+  let session = rawSession
+  let revokedInDb = false
+  if (session) {
+    const dbRow = await getFormateurByEmail(session.email).catch(() => null)
+    if (dbRow?.status === 'revoked') {
+      session = null
+      revokedInDb = true
+    }
+  }
   const livrets1A = LIVRETS_NDRC.filter((item) => item.year === '1re année')
   const livrets2A = LIVRETS_NDRC.filter((item) => item.year === '2e année')
 
@@ -131,11 +141,15 @@ export default async function EspaceFormateurNdrcPage({
   }
 
   const errorBanner =
-    params.erreur === 'lien-invalide'
-      ? 'Ce lien d’accès est invalide, expiré ou a été révoqué. Vous pouvez effectuer une nouvelle demande ci-contre.'
-      : params.erreur === 'session-requise'
-        ? 'Ouvrez votre lien personnel reçu par e-mail (ou demandez un accès Formateur ci-contre) pour consulter les livrets corrigés.'
-        : null
+    revokedInDb || params.erreur === 'acces-revoque'
+      ? 'Cet accès Formateur a été suspendu. Contactez Jacques Giraudeau si vous pensez qu’il s’agit d’une erreur.'
+      : params.erreur === 'limite-appareils'
+        ? 'Cet accès nominatif a atteint sa limite d’appareils actifs (usage réservé à un seul enseignant). Contactez Jacques Giraudeau si vous changez de poste.'
+        : params.erreur === 'lien-invalide'
+          ? 'Ce lien d’accès est invalide, expiré ou a été révoqué. Vous pouvez effectuer une nouvelle demande ci-contre.'
+          : params.erreur === 'session-requise'
+            ? 'Ouvrez votre lien personnel reçu par e-mail (ou demandez un accès Formateur ci-contre) pour consulter les livrets corrigés.'
+            : null
 
   return (
     <div className={styles.appsPage}>

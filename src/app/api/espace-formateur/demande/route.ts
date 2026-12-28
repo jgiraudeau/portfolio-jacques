@@ -1,4 +1,5 @@
 import { readFormateurRequest, sendFormateurRequestEmail } from '../../../(girauform)/espace-formateur-ndrc/auth'
+import { extractRequestMeta, recordFormateurRequest } from '../../../(girauform)/espace-formateur-ndrc/db'
 
 export const runtime = 'nodejs'
 
@@ -73,7 +74,13 @@ export async function POST(request: Request) {
   }
 
   try {
-    await sendFormateurRequestEmail(input, origin.origin)
+    const meta = extractRequestMeta(request)
+    await Promise.all([
+      sendFormateurRequestEmail(input, origin.origin),
+      recordFormateurRequest(input, meta).catch((err) => {
+        console.error('Journalisation Supabase demande Formateur échouée', err instanceof Error ? err.message : '')
+      }),
+    ])
     return Response.json({ sent: true })
   } catch (reason) {
     const code = reason && typeof reason === 'object' && 'code' in reason ? String(reason.code) : 'unavailable'

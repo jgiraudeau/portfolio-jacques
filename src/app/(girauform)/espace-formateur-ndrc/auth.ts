@@ -4,9 +4,10 @@ import nodemailer from 'nodemailer'
 import { contactEmail } from '../contact'
 
 export const SESSION_COOKIE_NAME = 'girauform_formateur'
+export const ADMIN_COOKIE_NAME = 'girauform_admin'
 export const YEARS_OPTIONS = ['1re année', '2e année', '1re et 2e année'] as const
 
-type TokenPurpose = 'approve' | 'access' | 'session'
+type TokenPurpose = 'approve' | 'access' | 'session' | 'admin_link' | 'admin_session'
 
 export type ApprovePayload = {
   p: 'approve'
@@ -34,11 +35,19 @@ export type SessionPayload = {
   exp: number
 }
 
-type SignedPayload = ApprovePayload | AccessPayload | SessionPayload
+export type AdminPayload = {
+  p: 'admin_link' | 'admin_session'
+  email: string
+  exp: number
+}
+
+type SignedPayload = ApprovePayload | AccessPayload | SessionPayload | AdminPayload
 
 const APPROVE_TTL_SECONDS = 14 * 24 * 60 * 60
 const ACCESS_TTL_SECONDS = 180 * 24 * 60 * 60
 export const SESSION_TTL_SECONDS = 30 * 24 * 60 * 60
+const ADMIN_LINK_TTL_SECONDS = 15 * 60
+export const ADMIN_SESSION_TTL_SECONDS = 14 * 24 * 60 * 60
 
 function getSigningSecret(): string {
   const secret = process.env.FORMATEUR_SESSION_SECRET || process.env.PORTFOLIO_INTAKE_SECRET || ''
@@ -152,6 +161,78 @@ export async function getFormateurSession(): Promise<SessionPayload | null> {
   const store = await cookies()
   const raw = store.get(SESSION_COOKIE_NAME)?.value
   return verifySessionToken(raw)
+}
+
+export function getAllowedAdminEmails(): string[] {
+  const raw = process.env.FORMATEUR_ADMIN_EMAILS || `${contactEmail},jacques.giraudeau@gmail.com`
+  return raw
+    .split(/[\s,;]+/)
+    .map((item) => item.trim().toLowerCase())
+    .filter(Boolean)
+}
+
+export function isAllowedAdminEmail(email: string): boolean {
+  return getAllowedAdminEmails().includes(email.trim().toLowerCase())
+}
+
+export function createAdminLinkToken(email: string): string {
+  return signToken({
+    p: 'admin_link',
+    email: email.trim().toLowerCase(),
+    exp: Math.floor(Date.now() / 1000) + ADMIN_LINK_TTL_SECONDS,
+  })
+}
+
+export function verifyAdminLinkToken(token: string | undefined | null): AdminPayload | null {
+  const payload = verifyToken<AdminPayload>(token, 'admin_link')
+  if (!payload || !isAllowedAdminEmail(payload.email)) return null
+  return payload
+}
+
+export function createAdminSessionToken(email: string): string {
+  return signToken({
+    p: 'admin_session',
+    email: email.trim().toLowerCase(),
+    exp: Math.floor(Date.now() / 1000) + ADMIN_SESSION_TTL_SECONDS,
+  })
+}
+
+export function verifyAdminSessionToken(token: string | undefined | null): AdminPayload | null {
+  const payload = verifyToken<AdminPayload>(token, 'admin_session')
+  if (!payload || !isAllowedAdminEmail(payload.email)) return null
+  return payload
+}
+
+export async function getAdminSession(): Promise<AdminPayload | null> {
+  const store = await cookies()
+  const raw = store.get(ADMIN_COOKIE_NAME)?.value
+  return verifyAdminSessionToken(raw)
+}
+
+export async function sendAdminMagicLinkEmail(email: string, requestOrigin?: string): Promise<void> {
+  const normalized = email.trim().toLowerCase()
+  if (!isAllowedAdminEmail(normalized)) {
+    throw new Error('Unauthorized admin email')
+  }
+  const baseUrl = getBaseUrl(requestOrigin)
+  const token = createAdminLinkToken(normalized)
+  const loginUrl = `${baseUrl}/api/espace-formateur/admin/session?token=${encodeURIComponent(token)}`
+
+  const transport = createSmtpTransport()
+  await transport.sendMail({
+    from: { name: 'Console GirauForm', address: contactEmail },
+    to: normalized,
+    subject: 'Connexion Console Formateurs — Livrets BTS NDRC',
+    text: [
+      'Bonjour Jacques,',
+      '',
+      'Cliquez sur ce lien pour ouvrir la Console Formateurs (valable 15 minutes) :',
+      loginUrl,
+      '',
+      'Si vous n’êtes pas à l’origine de cette demande, ignorez ce message.',
+    ].join('\n'),
+    textEncoding: 'base64',
+  })
 }
 
 export type FormateurRequestInput = {

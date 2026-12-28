@@ -1,7 +1,8 @@
 import { readFile } from 'node:fs/promises'
 import path from 'node:path'
 import { NextResponse } from 'next/server'
-import { getFormateurSession } from '../../../../(girauform)/espace-formateur-ndrc/auth'
+import { getFormateurSession, SESSION_COOKIE_NAME } from '../../../../(girauform)/espace-formateur-ndrc/auth'
+import { checkAndRecordUsage, extractRequestMeta } from '../../../../(girauform)/espace-formateur-ndrc/db'
 import { findLivretBySlug } from '../../../../(girauform)/espace-formateur-ndrc/livrets'
 
 export const runtime = 'nodejs'
@@ -26,6 +27,27 @@ export async function GET(request: Request, context: { params: Promise<{ slug: s
   const livret = findLivretBySlug(slug)
   if (!livret) {
     return new Response('Livret introuvable.', { status: 404 })
+  }
+
+  try {
+    const check = await checkAndRecordUsage({
+      name: session.name,
+      email: session.email,
+      organization: session.organization,
+      eventType: 'livret_view',
+      livretSlug: livret.slug,
+      meta: extractRequestMeta(request),
+    })
+    if (!check.allowed) {
+      const code = check.reason === 'device_limit' ? 'limite-appareils' : 'acces-revoque'
+      const redirect = NextResponse.redirect(new URL(`/espace-formateur-ndrc?erreur=${code}`, url.origin))
+      if (check.reason === 'revoked') {
+        redirect.cookies.set({ name: SESSION_COOKIE_NAME, value: '', path: '/', maxAge: 0 })
+      }
+      return redirect
+    }
+  } catch (err) {
+    console.error('Suivi Supabase livret_view indisponible', err instanceof Error ? err.message : '')
   }
 
   const filePath = path.join(process.cwd(), 'src', 'private', 'livrets-ndrc', livret.filename)

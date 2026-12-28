@@ -1,4 +1,5 @@
 import { sendFormateurAccessEmail, verifyApproveToken } from '../../../(girauform)/espace-formateur-ndrc/auth'
+import { markFormateurApproved } from '../../../(girauform)/espace-formateur-ndrc/db'
 
 export const runtime = 'nodejs'
 
@@ -98,6 +99,15 @@ export async function POST(request: Request) {
       { name: payload.name, email: payload.email, organization: payload.organization },
       origin,
     )
+    await markFormateurApproved({
+      name: payload.name,
+      email: payload.email,
+      organization: payload.organization,
+      years: payload.years,
+      wantsDocx: payload.wantsDocx,
+    }).catch((err) => {
+      console.error('Mise à jour Supabase approbation échouée', err instanceof Error ? err.message : '')
+    })
     return renderHtmlPage(
       'Accès Formateur envoyé',
       `<h1>Accès envoyé à ${escapeHtml(payload.name)}</h1>

@@ -5,6 +5,7 @@ import {
   SESSION_TTL_SECONDS,
   verifyAccessToken,
 } from '../../../(girauform)/espace-formateur-ndrc/auth'
+import { checkAndRecordUsage, extractRequestMeta } from '../../../(girauform)/espace-formateur-ndrc/db'
 
 export const runtime = 'nodejs'
 
@@ -15,6 +16,22 @@ export async function GET(request: Request) {
 
   if (!payload) {
     return NextResponse.redirect(new URL('/espace-formateur-ndrc?erreur=lien-invalide', url.origin))
+  }
+
+  try {
+    const check = await checkAndRecordUsage({
+      name: payload.name,
+      email: payload.email,
+      organization: payload.organization,
+      eventType: 'session_open',
+      meta: extractRequestMeta(request),
+    })
+    if (!check.allowed) {
+      const code = check.reason === 'device_limit' ? 'limite-appareils' : 'acces-revoque'
+      return NextResponse.redirect(new URL(`/espace-formateur-ndrc?erreur=${code}`, url.origin))
+    }
+  } catch (err) {
+    console.error('Suivi Supabase session_open indisponible', err instanceof Error ? err.message : '')
   }
 
   const sessionToken = createSessionToken({
