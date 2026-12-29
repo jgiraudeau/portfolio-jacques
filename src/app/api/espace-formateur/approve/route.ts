@@ -110,8 +110,8 @@ export async function POST(request: Request) {
     })
     return renderHtmlPage(
       'Accès Formateur envoyé',
-      `<h1>Accès envoyé à ${escapeHtml(payload.name)}</h1>
-       <p>Un e-mail contenant son lien nominatif (valable 6 mois) vient d’être envoyé à <strong>${escapeHtml(payload.email)}</strong>.</p>
+      `<h1>Accès d’essai envoyé à ${escapeHtml(payload.name)}</h1>
+       <p>Un e-mail contenant son lien nominatif (essai gratuit 15 jours) vient d’être envoyé à <strong>${escapeHtml(payload.email)}</strong>.</p>
        <p class="note">Lien personnel généré (si vous souhaitez aussi le transmettre manuellement) :</p>
        <code class="code">${escapeHtml(accessUrl)}</code>
        <p class="note"><a href="/espace-formateur-ndrc">Aller sur l’Espace Formateur →</a></p>`,

@@ -46,8 +46,8 @@ export type AdminPayload = {
 type SignedPayload = ApprovePayload | AccessPayload | SessionPayload | AdminPayload
 
 const APPROVE_TTL_SECONDS = 14 * 24 * 60 * 60
-const ACCESS_TTL_SECONDS = 180 * 24 * 60 * 60
-export const SESSION_TTL_SECONDS = 30 * 24 * 60 * 60
+const ACCESS_TTL_SECONDS = 15 * 24 * 60 * 60
+export const SESSION_TTL_SECONDS = 15 * 24 * 60 * 60
 const ADMIN_LINK_TTL_SECONDS = 15 * 60
 export const ADMIN_SESSION_TTL_SECONDS = 14 * 24 * 60 * 60
 
@@ -373,21 +373,21 @@ export async function sendFormateurAccessEmail(
   const accessToken = createAccessToken(target)
   const accessUrl = `${baseUrl}/api/espace-formateur/session?token=${encodeURIComponent(accessToken)}`
 
-  const subject = 'Votre accès Formateur — Livrets interactifs BTS NDRC'
+  const subject = 'Votre essai Formateur (15 jours) — Livrets BTS NDRC & Cap Négo'
   const text = [
     `Bonjour ${target.name},`,
     '',
-    'Votre accès nominatif à l’Espace Formateur des Livrets interactifs BTS NDRC (1re et 2e année, Bloc 1 · Épreuve E4, édition 2026) est actif.',
+    'Votre essai gratuit de 15 jours à l’Espace Formateur des Livrets interactifs BTS NDRC (1re et 2e année, Bloc 1 · Épreuve E4, édition 2026) est actif, sans aucun achat automatique.',
     '',
-    'Accéder directement aux 6 livrets avec corrigés interactifs :',
+    'Accéder directement aux 6 livrets professeurs avec corrigés interactifs :',
     accessUrl,
     '',
     'Mode d’emploi rapide :',
-    '- Conservez cet e-mail : ce lien personnel vous reconnecte sans mot de passe pendant 6 mois (sur votre poste de classe ou personnel).',
+    '- Conservez cet e-mail : ce lien personnel vous reconnecte sans mot de passe pendant toute la durée de l’essai (15 jours).',
     '- Dans chaque livret, le bouton « Afficher les réponses » (en bas à droite) révèle ou masque instantanément tous les trous et blocs corrigés pour la vidéoprojection.',
-    '- Cet accès est strictement nominatif et réservé à un usage pédagogique en classe (merci de ne pas transmettre ce lien aux étudiants ; la version élève libre reste accessible sur https://www.blog.jacquesgiraudeau.com/livrets-ndrc/).',
+    '- Cet accès est strictement nominatif et réservé à un usage pédagogique en classe (les 6 livrets élèves restent définitivement gratuits et libres sur https://www.blog.jacquesgiraudeau.com/livrets-ndrc/).',
     '',
-    'Besoin des 12 fichiers Word (.docx) modifiables pour votre établissement, d’une démonstration de Cap Négo (simulations orales E4 avec client IA) ou d’un Diagnostic IA pour votre équipe ? Répondez simplement à cet e-mail.',
+    'Pour associer à cet essai le serious game Cap Négo (10 entretiens IA partagés pour votre groupe pendant 15 jours) ou recevoir les conditions du forfait de lancement 3 mois par classe (avril–juin 2027, 5 entretiens IA par étudiant + livrets professeurs, commande par formulaire et virement), répondez simplement à cet e-mail.',
     '',
     'Bien cordialement,',
     'Jacques Giraudeau',

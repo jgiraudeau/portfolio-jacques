@@ -116,23 +116,23 @@ export default async function EspaceFormateurNdrcPage({
 
         <aside className={styles.proCallout} aria-labelledby="palier-2">
           <div>
-            <p className={styles.eyebrow}>Aller plus loin avec votre équipe</p>
-            <h2 id="palier-2">Pack Word (.docx) modifiables, Cap Négo &amp; Diagnostic IA</h2>
+            <p className={styles.eyebrow}>Offre de lancement 2027 · Livrets professeurs + Cap Négo</p>
+            <h2 id="palier-2">Poursuivre avec votre classe sur 3 mois (avril → juin 2027)</h2>
             <p className={styles.appDescription}>
-              Vous souhaitez personnaliser les 12 fichiers Word (énoncés + corrigés 1A/2A) aux couleurs de votre
-              établissement, faire jouer les cas du chapitre 9 à l’oral face à un client IA dans{' '}
-              <strong>Cap Négo</strong>, ou organiser un <strong>Diagnostic IA</strong> pour votre équipe ?
+              Associez l’accès web aux <strong>6 livrets professeurs corrigés</strong> et le serious game{' '}
+              <strong>Cap Négo</strong> (5 entretiens IA par étudiant pour 3 mois, jusqu’à 30 étudiants par classe,
+              commande par formulaire et règlement par virement).
             </p>
           </div>
           <div className={styles.proCalloutActions}>
             <Link className={styles.appCta} href="/applications-bts-ndrc#demande">
-              Demander le pack .docx ou une démo <ArrowRight size={15} aria-hidden="true" />
+              Recevoir les conditions de lancement <ArrowRight size={15} aria-hidden="true" />
             </Link>
             <Link className={styles.textLink} href="/diagnostic-ia">
               Découvrir le Diagnostic IA →
             </Link>
             <a className={styles.textLink} href={LIVRETS_PUBLIC_URL} target="_blank" rel="noopener noreferrer">
-              Version élève publique <ExternalLink size={14} aria-hidden="true" />
+              Version élève gratuite <ExternalLink size={14} aria-hidden="true" />
             </a>
           </div>
         </aside>
@@ -161,12 +161,13 @@ export default async function EspaceFormateurNdrcPage({
 
       <div className={styles.requestLayout}>
         <section className={styles.hero} aria-labelledby="page-title">
-          <p className={styles.eyebrow}>Édition Formateur · BTS NDRC Bloc 1 (Épreuve E4)</p>
-          <h1 id="page-title">Livrets NDRC — Espace Formateur</h1>
+          <p className={styles.eyebrow}>Offre de lancement 2027 · BTS NDRC Bloc 1 (Épreuve E4)</p>
+          <h1 id="page-title">Livrets NDRC &amp; Cap Négo — Espace Formateur</h1>
           <p className={styles.intro}>
-            Accédez gratuitement, après vérification de votre adresse professionnelle, aux{' '}
-            <strong>6 livrets interactifs corrigés</strong> (1re et 2e année, 18 chapitres, 247 exercices, édition
-            2026) avec mode vidéoprojection <em>Afficher / Masquer les réponses</em>.
+            Les 6 livrets élèves restent définitivement gratuits. Testez gratuitement pendant{' '}
+            <strong>15 jours</strong> l’offre qui associe les <strong>6 livrets professeurs corrigés</strong> (18
+            chapitres, 247 exercices, mode vidéoprojection) et <strong>10 entretiens IA Cap Négo partagés</strong>,
+            sans aucun achat automatique.
           </p>
         </section>
 
@@ -174,7 +175,7 @@ export default async function EspaceFormateurNdrcPage({
 
         <div className={styles.requestDetails}>
           <section className={styles.diagnosticSteps} aria-labelledby="comment-acces">
-            <h2 id="comment-acces">Comment obtenir votre accès</h2>
+            <h2 id="comment-acces">Comment fonctionne l’essai 15 jours</h2>
             <ol className={styles.steps}>
               <li>
                 <h3>Votre demande</h3>
@@ -185,8 +186,8 @@ export default async function EspaceFormateurNdrcPage({
                 <p>Vérification du statut enseignant pour préserver les corrigés hors de portée des étudiants.</p>
               </li>
               <li>
-                <h3>Accès direct 6 mois</h3>
-                <p>Un lien personnel par e-mail, sans mot de passe, avec filigrane nominatif.</p>
+                <h3>Essai gratuit 15 jours</h3>
+                <p>6 livrets corrigés + 10 entretiens Cap Négo partagés, sans engagement.</p>
               </li>
             </ol>
           </section>
@@ -195,15 +196,15 @@ export default async function EspaceFormateurNdrcPage({
             <li>
               <Check size={15} aria-hidden="true" />
               <span>
-                <strong>Palier 1 offert aux enseignants vérifiés</strong> : 6 livrets web corrigés en ligne (mode
-                classe).
+                <strong>Essai gratuit 15 jours (aucun achat automatique)</strong> : accès web aux 6 livrets
+                professeurs corrigés + 10 entretiens IA Cap Négo partagés pour le groupe en essai.
               </span>
             </li>
             <li>
               <Check size={15} aria-hidden="true" />
               <span>
-                <strong>Palier 2 sur demande établissement</strong> : les 12 fichiers Word (.docx) énoncés &amp;
-                corrigés personnalisables.
+                <strong>Forfait de lancement 3 mois par classe</strong> (avril → juin 2027, jusqu’à 30 étudiants) :
+                livrets professeurs corrigés + 5 entretiens IA Cap Négo par étudiant, sur formulaire et virement.
               </span>
             </li>
           </ul>

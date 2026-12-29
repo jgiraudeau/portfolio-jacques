@@ -53,15 +53,16 @@ export default function RequestAccessForm() {
 
   return (
     <section className={styles.requestPanel} id="demande-acces" aria-labelledby={titleId}>
-      <h2 id={titleId}>Demander mon accès Formateur</h2>
+      <h2 id={titleId}>Demander l’essai gratuit 15 jours</h2>
       {status === 'sent' ? (
         <div className={styles.requestSuccess} role="status">
           <Check size={23} aria-hidden="true" />
           <div>
-            <strong>Votre demande d’accès a bien été envoyée.</strong>
+            <strong>Votre demande d’essai a bien été envoyée.</strong>
             <p>
-              Après vérification de votre adresse professionnelle, vous recevrez par e-mail votre lien personnel
-              d’accès aux 6 livrets corrigés (aucun mot de passe à créer).
+              Après vérification de votre adresse professionnelle, vous recevrez par e-mail votre accès nominatif
+              de 15 jours aux 6 livrets professeurs corrigés et aux modalités d’essai Cap Négo (aucun achat
+              automatique).
             </p>
           </div>
         </div>
@@ -128,7 +129,8 @@ export default function RequestAccessForm() {
           <label className={styles.checkboxField}>
             <input type="checkbox" name="wantsDocx" value="true" />
             <span>
-              Je suis aussi intéressé(e) par le pack Word (.docx) modifiable (Palier 2) ou une démo Cap Négo.
+              Je souhaite aussi activer l’essai Cap Négo (10 entretiens IA partagés) ou recevoir les conditions du
+              forfait de lancement 3 mois par classe.
             </span>
           </label>
 
@@ -141,10 +143,10 @@ export default function RequestAccessForm() {
 
           <div className={styles.requestActions}>
             <button type="submit" className={styles.button} disabled={status === 'sending'}>
-              {status === 'sending' ? 'Envoi en cours…' : 'Demander l’accès gratuit'}{' '}
+              {status === 'sending' ? 'Envoi en cours…' : 'Demander l’essai 15 jours'}{' '}
               <ArrowRight size={17} aria-hidden="true" />
             </button>
-            <small>Accès réservé aux enseignants et formateurs vérifiés.</small>
+            <small>Essai sans engagement réservé aux enseignants et formateurs vérifiés.</small>
           </div>
 
           <p className={styles.alreadyAccessNote}>
