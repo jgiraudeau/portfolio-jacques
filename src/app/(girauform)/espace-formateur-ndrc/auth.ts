@@ -33,6 +33,7 @@ export type SessionPayload = {
   name: string
   email: string
   organization: string
+  source?: 'cap-nego'
   exp: number
 }
 
@@ -144,12 +145,18 @@ export function verifyAccessToken(token: string | undefined | null): AccessPaylo
   return verifyToken<AccessPayload>(token, 'access')
 }
 
-export function createSessionToken(input: { name: string; email: string; organization: string }): string {
+export function createSessionToken(input: {
+  name: string
+  email: string
+  organization: string
+  source?: 'cap-nego'
+}): string {
   return signToken({
     p: 'session',
     name: input.name,
     email: input.email.toLowerCase(),
     organization: input.organization,
+    ...(input.source ? { source: input.source } : {}),
     exp: Math.floor(Date.now() / 1000) + SESSION_TTL_SECONDS,
   })
 }

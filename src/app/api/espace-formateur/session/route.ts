@@ -6,12 +6,15 @@ import {
   verifyAccessToken,
 } from '../../../(girauform)/espace-formateur-ndrc/auth'
 import { checkAndRecordUsage, extractRequestMeta } from '../../../(girauform)/espace-formateur-ndrc/db'
+import { findLivretBySlug } from '../../../(girauform)/espace-formateur-ndrc/livrets'
 
 export const runtime = 'nodejs'
 
 export async function GET(request: Request) {
   const url = new URL(request.url)
   const token = url.searchParams.get('token')
+  const nextParam = url.searchParams.get('next') || ''
+  const sourceParam = url.searchParams.get('source') === 'cap-nego' ? 'cap-nego' : undefined
   const payload = verifyAccessToken(token)
 
   if (!payload) {
@@ -38,9 +41,13 @@ export async function GET(request: Request) {
     name: payload.name,
     email: payload.email,
     organization: payload.organization,
+    source: sourceParam,
   })
 
-  const response = NextResponse.redirect(new URL('/espace-formateur-ndrc', url.origin))
+  const nextLivret = nextParam ? findLivretBySlug(nextParam) : undefined
+  const destination = nextLivret ? `/api/espace-formateur/livret/${nextLivret.slug}` : '/espace-formateur-ndrc'
+
+  const response = NextResponse.redirect(new URL(destination, url.origin))
   response.cookies.set({
     name: SESSION_COOKIE_NAME,
     value: sessionToken,

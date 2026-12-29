@@ -76,8 +76,11 @@ export async function GET(request: Request, context: { params: Promise<{ slug: s
 @media print{.gf-bar{display:none}.gf-print-wm{display:block;font-size:8.5pt;color:#5b6475;border-bottom:1px solid #dde3ec;padding-bottom:4pt;margin-bottom:10pt}}
 </style>`
 
+  const backHref = session.source === 'cap-nego' ? 'https://cap-nego.vercel.app/console/livrets' : '/espace-formateur-ndrc'
+  const backLabel = session.source === 'cap-nego' ? '← Retour à la console Cap Négo' : '← Retour aux 6 livrets Formateur'
+
   const injectedBar = `<div class="gf-bar" role="region" aria-label="Navigation Espace Formateur">
-  <a href="/espace-formateur-ndrc">← Retour aux 6 livrets Formateur</a>
+  <a href="${backHref}">${backLabel}</a>
   <div class="gf-bar-id">Édition Formateur · Accès nominatif : <strong>${safeName}</strong> (${safeOrg} · ${safeEmail}) — Usage classe uniquement</div>
   <form method="post" action="/api/espace-formateur/logout"><button type="submit">Déconnexion</button></form>
 </div>
