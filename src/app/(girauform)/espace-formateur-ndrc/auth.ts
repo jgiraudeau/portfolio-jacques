@@ -1,3 +1,4 @@
+import { discoveryFields } from './discovery'
 import { createHmac, randomUUID, timingSafeEqual } from 'node:crypto'
 import { cookies } from 'next/headers'
 import nodemailer from 'nodemailer'
@@ -235,7 +236,7 @@ export async function sendAdminMagicLinkEmail(email: string, requestOrigin?: str
   })
 }
 
-export type FormateurRequestInput = {
+export type FormateurRequestInput = ReturnType<typeof discoveryFields> & {
   name: string
   email: string
   organization: string
@@ -271,6 +272,7 @@ export function readFormateurRequest(values: URLSearchParams): FormateurRequestI
     email,
     organization,
     years: validYears,
+    ...discoveryFields(values),
     wantsDocx,
     message,
     requestId: /^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i.test(requestId) ? requestId : randomUUID(),
@@ -320,6 +322,8 @@ export async function sendFormateurRequestEmail(input: FormateurRequestInput, re
   const text = [
     'Nouvelle demande d’accès à l’Espace Formateur Livrets BTS NDRC.',
     '',
+    `Découverte déclarée : ${input.discovery}`,
+    `Site référent : ${input.referral}`,
     `Nom : ${input.name}`,
     `Établissement : ${input.organization}`,
     `E-mail professionnel : ${input.email}`,

@@ -3,6 +3,7 @@
 import { useId, useRef, useState, type FormEvent } from 'react'
 import { ArrowRight, Check } from 'lucide-react'
 import { contactEmail } from '../contact'
+import { discoveryOptions, referralLabel } from './discovery'
 import styles from '../girauform.module.css'
 
 const yearsOptions = ['1re et 2e année', '1re année', '2e année'] as const
@@ -26,6 +27,7 @@ export default function RequestAccessForm() {
     for (const [key, value] of new FormData(form)) body.set(key, String(value))
     requestId.current ??= crypto.randomUUID()
     body.set('requestId', requestId.current)
+    body.set('referral', referralLabel(document.referrer))
 
     try {
       const response = await fetch(form.action, { method: 'POST', body })
@@ -100,6 +102,18 @@ export default function RequestAccessForm() {
               </select>
             </div>
           </div>
+
+          <label className={styles.requestField}>
+            Comment avez-vous découvert nos ressources ? (facultatif)
+            <select name="discovery" defaultValue="">
+              <option value="">Je préfère ne pas répondre</option>
+              {discoveryOptions.map(option => <option key={option}>{option}</option>)}
+            </select>
+          </label>
+          <small>
+            Pour comprendre comment vous nous trouvez, GirauForm conserve avec votre demande
+            votre réponse éventuelle et, si disponible, la catégorie du site d’origine.
+          </small>
 
           <label>
             Précision (optionnel)
